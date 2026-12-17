@@ -1,0 +1,15 @@
+{
+  "name": "fertility-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Privacy-first fertility and cycle tracker (Lane A core)",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.js",
+    "test:coverage": "node --test tests/unit/*.test.js",
+    "lint": "echo 'lint: no linter configured yet'",
+    "typecheck": "echo 'typecheck: no tsc configured yet'",
+    "build": "echo 'build: static site, no build step'"
+  },
+  "engines": { "node": ">=20" }
+}

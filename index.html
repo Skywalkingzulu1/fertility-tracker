@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fertility Tracker</title>
+  <link rel="stylesheet" href="src/ui/app.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">&#9776;</button>
+      <a href="#" class="brand" aria-label="Fertility Tracker">Fertility Tracker</a>
+      <nav id="nav-menu" class="nav-menu" aria-label="Main navigation">
+        <a href="#dashboard" class="nav-link active" data-view="dashboard">Dashboard</a>
+        <a href="#calendar" class="nav-link" data-view="calendar">Calendar</a>
+        <a href="#checkin" class="nav-link" data-view="checkin">Check-in</a>
+        <a href="#bbt" class="nav-link" data-view="bbt">BBT</a>
+        <a href="#history" class="nav-link" data-view="history">History</a>
+        <a href="#ai" class="nav-link" data-view="ai">AI Insights</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="app-main">
+    <section id="dashboard" class="view panel active" aria-labelledby="dashboard-title">
+      <h2 id="dashboard-title">Today</h2>
+      <div class="today-card" role="region" aria-label="Current cycle summary">
+        <div class="badge">Cycle day <span id="cycle-day">--</span></div>
+        <h3 id="phase-status">Phase: --</h3>
+        <div class="quick-actions">
+          <button class="btn btn-primary" data-action="checkin">Log daily check-in</button>
+          <button class="btn" data-action="bbt">Log BBT</button>
+          <button class="btn" data-action="symptom">Add symptom</button>
+        </div>
+      </div>
+      <div class="ai-slot" id="ai-slot" aria-label="AI Insights panel">
+        <p>AI Insights panel loads here.</p>
+      </div>
+    </section>
+
+    <template id="view-calendar">
+      <section class="view panel" aria-labelledby="calendar-title">
+        <h2 id="calendar-title">Cycle Calendar</h2>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </section>
+    </template>
+
+    <template id="view-checkin">
+      <section class="view panel" aria-labelledby="checkin-title">
+        <h2 id="checkin-title">Daily Check-in</h2>
+        <form id="checkin-form" class="checkin-form" novalidate>
+          <fieldset>
+            <legend>Flow intensity</legend>
+            <div class="radio-group" role="radiogroup" aria-label="Flow intensity">
+              <button type="button" class="flow-btn" data-value="none">None</button>
+              <button type="button" class="flow-btn" data-value="light">Light</button>
+              <button type="button" class="flow-btn" data-value="medium">Medium</button>
+              <button type="button" class="flow-btn" data-value="heavy">Heavy</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Mood</legend>
+            <input type="text" id="mood" placeholder="How are you feeling?" maxlength="60">
+          </fieldset>
+          <fieldset>
+            <legend>Symptoms</legend>
+            <input type="text" id="symptoms" placeholder="e.g. cramps, bloating" maxlength="120">
+          </fieldset>
+          <button type="submit" class="btn btn-primary">Save check-in</button>
+        </form>
+        <div id="checkin-toast" role="status" aria-live="polite" class="toast hidden">Check-in saved.</div>
+      </section>
+    </template>
+
+    <template id="view-bbt">
+      <section class="view panel" aria-labelledby="bbt-title">
+        <h2 id="bbt-title">BBT &amp; Biomarkers</h2>
+        <form id="bbt-form" class="bbt-form" novalidate>
+          <label>
+            Temperature
+            <input type="number" id="bbt-temp" step="0.01" min="30" max="45" placeholder="°C" required>
+          </label>
+          <label>
+            Unit
+            <select id="bbt-unit">
+              <option value="C" selected>°C</option>
+              <option value="F">°F</option>
+            </select>
+          </label>
+          <label>
+            Date
+            <input type="date" id="bbt-date" required>
+          </label>
+          <button type="submit" class="btn btn-primary">Log BBT</button>
+        </form>
+      </section>
+    </template>
+
+    <template id="view-history">
+      <section class="view panel" aria-labelledby="history-title">
+        <h2 id="history-title">Cycle History</h2>
+        <div id="history-list" class="history-list">No cycles logged yet.</div>
+      </section>
+    </template>
+
+    <template id="view-ai">
+      <section class="view panel" aria-labelledby="ai-title">
+        <h2 id="ai-title">AI Insights</h2>
+        <div id="ai-insights-list" class="ai-list">Insights will appear here.</div>
+      </section>
+    </template>
+  </main>
+
+  <footer class="app-footer">
+    <p>Private cycle tracking. Data stays on your device.</p>
+  </footer>
+
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>
